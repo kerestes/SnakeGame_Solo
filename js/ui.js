@@ -3,6 +3,23 @@
 import { DIRS } from './player.js';
 import { TOTAL_CELLS } from './config.js';
 
+// Correspondance entre la clé du clavier et la direction associée.
+// On compare contre e.key.toLowerCase() : les flèches renvoient
+// "ArrowUp" -> "arrowup", les lettres sont déjà minuscules.
+// On gère les flèches (exigence), WASD et ZQSD (comportement AZERTY).
+const KEY_DIRS = {
+  arrowup: DIRS.up,
+  arrowdown: DIRS.down,
+  arrowleft: DIRS.left,
+  arrowright: DIRS.right,
+  w: DIRS.up,
+  s: DIRS.down,
+  a: DIRS.left,
+  d: DIRS.right,
+  z: DIRS.up,
+  q: DIRS.left,
+};
+
 export class UI {
   constructor(game, renderer) {
     this.game = game;
@@ -49,7 +66,7 @@ export class UI {
 
   handleKey(e) {
     if (this.game.state !== 'PLAYER') return;
-    const dir = DIRS[e.key];
+    const dir = KEY_DIRS[e.key.toLowerCase()];
     if (!dir) return;
     e.preventDefault();
     this.game.player.enqueue(dir);

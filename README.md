@@ -42,12 +42,21 @@ propre corps met fin à la partie.
 ## Démarrage
 
 ```bash
-# Aucune dépendance. Deux options :
+# Une dépendance n'est pas nécessaire, mais un serveur local est indispensable.
+# Les fichiers sont des modules ES (<script type="module">) qui sont bloqués
+# par CORS quand ils sont ouverts en file:// (double-clic sur index.html).
 python3 -m http.server 8000
-# puis ouvrir http://localhost:8000
-
-# Ou simplement double-cliquer sur index.html (file://)
 ```
+
+Puis ouvrir le jeu dans le navigateur via :
+
+```
+http://localhost:8000
+```
+
+> ⚠️ Ne pas ouvrir `index.html` directement (double-clic) : le chargement des
+> modules JS échoue avec une erreur CORS. Il faut passer par le serveur local
+> ci-dessus (ou tout autre serveur statique) depuis le dossier du projet.
 
 ## Structure du code
 

@@ -2,7 +2,7 @@
 // pré-rendue sur un canvas hors-écran et bitée à chaque frame ; la
 // nourriture et le serpent sont dessinés par-dessus.
 import { GRID, CELL, SIZE, COLORS } from './config.js';
-import { allowedMoves } from './grid.js';
+import { allowedMoves, inGrid } from './grid.js';
 
 export class Renderer {
   constructor(canvas) {
@@ -56,6 +56,8 @@ export class Renderer {
     for (let r = 0; r < GRID; r++) {
       for (let c = 0; c < GRID; c++) {
         for (const mv of allowedMoves(r, c)) {
+          // Ne dessiner que les flèches qui pointent vers l'intérieur du plateau.
+          if (!inGrid(r + mv.dr, c + mv.dc)) continue;
           this.drawArrow(ctx, r, c, mv.dr, mv.dc);
         }
       }

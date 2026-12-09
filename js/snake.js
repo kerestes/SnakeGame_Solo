@@ -38,7 +38,15 @@ export class Snake {
     return set;
   }
 
-  contains(r, c) {
-    return this.cellSet().has(key(r, c));
+  contains(r, c, ignoreTail = false) {
+    // Si ignoreTail est vrai, la case occupée par la queue n'est pas
+    // considérée : au prochain pas (sans croissance) la queue va s'en
+    // déplacer et libérer cette case.
+    const end = ignoreTail ? this.cells.length - 1 : this.cells.length;
+    for (let i = 0; i < end; i++) {
+      const cell = this.cells[i];
+      if (cell.r === r && cell.c === c) return true;
+    }
+    return false;
   }
 }
