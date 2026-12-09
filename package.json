@@ -1,0 +1,10 @@
+{
+  "name": "snake-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SnakeGame : serpent autonome (Dijkstra sur une ville à sens unique) et mode joueur.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -s . -l 8000"
+  }
+}

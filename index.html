@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnakeGame</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">🐍</span>
+        <h1>SnakeGame</h1>
+      </div>
+      <div class="mode-badge" id="mode-badge">Mode autonome</div>
+    </header>
+
+    <main class="main">
+      <div class="board-wrap">
+        <canvas id="board" aria-label="Plateau du snake"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <h2 id="overlay-title"></h2>
+            <p id="overlay-text"></p>
+            <div class="overlay-actions">
+              <button id="overlay-replay" class="btn btn-primary">Rejouer</button>
+              <button id="overlay-home" class="btn">Retour à l'accueil</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Longueur</span>
+            <span class="stat-value" id="stat-length">3</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Meilleure</span>
+            <span class="stat-value" id="stat-best">3</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Cases remplies</span>
+            <span class="stat-value" id="stat-filled">3 / 400</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="start-btn" class="btn btn-primary">Démarrer</button>
+          <button id="home-btn" class="btn" hidden>Retour à l'accueil</button>
+        </div>
+        <div class="hint" id="hint">Le serpent joue tout seul. Cliquez sur « Démarrer » pour prendre le contrôle.</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Grille 20×20 · Rues à sens unique</span>
+      <span class="keys">Flèches du clavier pour contrôler le serpent</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
